@@ -219,6 +219,24 @@ body {
     font-size: 1.25rem;
     color: rgba(255, 255, 255, 0.8);
     margin-bottom: 16px;
+    min-height: 1.5em; /* keeps the page from jumping when a role is fully erased */
+ }
+
+ /* Blinking cursor after the typed role */
+ .typing-cursor {
+    color: #00bfff;
+    margin-left: 2px;
+    animation: blink 0.8s step-end infinite;
+ }
+
+ @keyframes blink {
+    50% { opacity: 0; }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+    .typing-cursor {
+       animation: none;
+    }
  }
 
  .hero-buttons {

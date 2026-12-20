@@ -24,7 +24,12 @@
             <section class="hero">
                 <img src="images/emmanuel-profile.jpeg" class="profile-image" alt="Professional portrait of Emmanuel Owusu">
                 <h1>Hi, I'm Emmanuel Junior <span class="blue-text">Owusu</span></h1>
-                <h2 class="hero-subtitle">Computer Science Student | Aspiring Software Engineer | Web Developer</h2>
+                <!-- Typing effect: script.js types and erases each role in #typed-role.
+                     Screen readers skip the moving text (aria-hidden) and read the full list instead. -->
+                <h2 class="hero-subtitle">
+                    <span class="visually-hidden">Computer Science Student, Aspiring Software Engineer, Web Developer, Cybersecurity Enthusiast</span>
+                    <span id="typed-role" aria-hidden="true">Computer Science Student</span><span class="typing-cursor" aria-hidden="true">|</span>
+                </h2>
 
                 <p>
                     I'm a Computer Science student at MSU Denver who enjoys solving problems and building real-world projects. I'm focused on web development, software engineering, and AI.
@@ -147,11 +152,13 @@
                 <a href="https://github.com/emmanuelowusu17" target="_blank" rel="noopener noreferrer" aria-label="Emmanuel's GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
                 <a href="https://www.linkedin.com/in/emmanuel-owusu-128698404" target="_blank" rel="noopener noreferrer" aria-label="Emmanuel's LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
             </div>
-            <p>&copy; 2026 Emmanuel Owusu</p>
+            <p>&copy; <span id="current-year">2026</span> Emmanuel Owusu</p>
         </footer>
 
         <script>
             $("#nav-placeholder").load("nav.html");
         </script>
+        <!-- Footer year and Home page typing effect -->
+        <script src="script.js"></script>
     </body>
 </html>
