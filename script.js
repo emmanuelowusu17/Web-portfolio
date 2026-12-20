@@ -1,3 +1,36 @@
+// ===== NAVIGATION MENU + CURRENT PAGE HIGHLIGHT =====
+// Step 1: Load nav.html into <div id="nav-placeholder">, and WAIT until it has
+// finished loading. jQuery's .load() runs the function we give it (highlightCurrentPage)
+// only after the menu is on the page, so the links exist when we look for them.
+$("#nav-placeholder").load("nav.html", highlightCurrentPage);
+
+function highlightCurrentPage() {
+    // Step 2: Look at the web address to see which page the visitor is on.
+    // For ".../Web-portfolio/projects.html" the last part is "projects.html".
+    // The home page can also be just ".../Web-portfolio/", which ends in "" (empty),
+    // so in that case we use "index.html".
+    let currentPage = window.location.pathname.split("/").pop();
+    if (currentPage === "") {
+        currentPage = "index.html";
+    }
+
+    const menuLinks = document.querySelectorAll("#site-nav .nav-link");
+
+    for (const link of menuLinks) {
+        // Step 3: Turn off the highlight on every menu link
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
+
+        // Step 4: Turn the highlight on for the link that points to this page
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+            // Step 5: Tell screen readers "this is the current page"
+            link.setAttribute("aria-current", "page");
+        }
+    }
+}
+
+
 // ===== AUTO-UPDATING FOOTER YEAR =====
 // Puts the current year (for example 2027) into <span id="current-year"> in the footer,
 // so the © year never has to be changed by hand.

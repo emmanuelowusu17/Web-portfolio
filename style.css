@@ -64,8 +64,19 @@ body::before {
     margin: auto;
 }
 
-.home-link {
+/* Menu links are white; the link for the page you are on is blue (script.js adds .active) */
+#site-nav .nav-link {
+    color: white;
+}
+
+#site-nav .nav-link:hover,
+#site-nav .nav-link:focus {
     color: #00bfff;
+}
+
+#site-nav .nav-link.active {
+    color: #00bfff;
+    font-weight: 600;
 }
 
 .navbar-brand .owusu {

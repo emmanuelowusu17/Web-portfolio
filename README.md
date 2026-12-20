@@ -205,7 +205,7 @@ Web-portfolio/
 ├── contact.html     # Contact page
 ├── nav.html         # Shared navigation bar, loaded into every page
 ├── style.css        # Custom styles
-├── script.js        # Starry sky, typing effect, and footer year, loaded on every page
+├── script.js        # Loads the menu, highlights the current page, starry sky, typing effect, footer year
 ├── images/          # Profile photo, skill logos, project images, background
 ├── cybersecurity/   # Cybersecurity Awareness Hub (its own mini-site)
 │   ├── index.html       # Home: why it matters, topics, 3 things to do today
@@ -229,7 +229,8 @@ Web-portfolio/
 
 ## How It Works
 
-- **Shared navigation:** Every page has an empty `<div id="nav-placeholder">`. A short jQuery script loads `nav.html` into it, so the navbar only needs to be edited in one place.
+- **Shared navigation:** Every page has an empty `<div id="nav-placeholder">`. A short jQuery script in `script.js` loads `nav.html` into it, so the navbar only needs to be edited in one place.
+- **Current page highlight:** After the menu finishes loading, `script.js` reads the page name from the web address (for example `projects.html`), turns the matching menu link blue, and adds `aria-current="page"` so screen readers announce it as the current page.
 - **Typing effect:** On the Home page, `script.js` types each role in the subtitle one letter at a time, erases it, and types the next one. Screen readers get the full list of roles instead of the moving text, and visitors who turn on "reduce motion" see a still subtitle.
 - **Auto-updating year:** `script.js` puts the current year in each footer (`new Date().getFullYear()`), so it never needs to be changed by hand.
 - **Animated night sky:** `script.js` adds a `<canvas>` behind every page and draws hundreds of tiny stars that drift and twinkle, plus a shooting star every 3 to 7 seconds. The galaxy image slowly drifts and zooms with a CSS animation (`@keyframes galaxy-drift` in `style.css`).
@@ -258,7 +259,8 @@ This portfolio will grow as I learn more:
 - [x] Build the Cybersecurity Awareness Hub
 - [x] Build the Beginner Developer Toolkit
 - [x] **JavaScript:** animated starry sky, typing effect on the Home page, and an auto-updating footer year
-- [ ] **JavaScript:** dark/light mode toggle, active page highlighting, contact form, and a phishing quiz and saved checklist for the Cybersecurity Awareness Hub
+- [x] **JavaScript:** active page highlighting in the menu
+- [ ] **JavaScript:** dark/light mode toggle, contact form, and a phishing quiz and saved checklist for the Cybersecurity Awareness Hub
 - [ ] **Python:** add Python and AI projects
 
 ## Author
