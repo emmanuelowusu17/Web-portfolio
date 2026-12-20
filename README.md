@@ -9,7 +9,8 @@ My personal portfolio website, built as part of a Web Development Fundamentals c
 - **HTML5** – page structure
 - **CSS3** – custom styling (`style.css`)
 - **Bootstrap 5.3** – responsive grid, cards, buttons, and navbar
-- **Bootstrap Icons** – email, GitHub, and LinkedIn icons
+- **Bootstrap Icons** – email, GitHub, LinkedIn, and problem-solving (lightbulb) icons
+- **[Devicon](https://devicon.dev/)** – HTML, CSS, Bootstrap, Git, JavaScript, and Python logos in the skills section (MIT License)
 - **jQuery** – loads the shared navigation bar into each page
 - **Git & GitHub** – version control
 

@@ -140,6 +140,13 @@ body {
     display: block;
  }
 
+ /* Bootstrap Icon (lightbulb) sized to match the logo images */
+ .skill-icon {
+    font-size: 52px;
+    line-height: 60px; /* same height as .logo-image */
+    color: #ffd43b;
+ }
+
  .skill-card h3 {
     margin: 4px 0 0;
     font-size: 16px;
