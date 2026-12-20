@@ -1,13 +1,47 @@
 /* ===== PAGE BACKGROUND ===== */
 body {
+    background-color: #05142d; /* shows while the galaxy image loads */
+}
+
+/* The galaxy image sits on its own layer behind the page, so it can drift.
+   It is a little bigger than the screen (inset: -8%), so its edges never show while it moves. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8%;
+    z-index: -2; /* behind the stars and the page content */
     background-image:
-    linear-gradient(rgba(5, 20, 45, 0.65), rgba(5, 20, 45, 0.65)),
-    url("images/universe-background.png");
+        linear-gradient(rgba(5, 20, 45, 0.65), rgba(5, 20, 45, 0.65)),
+        url("images/universe-background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
-    
+    animation: galaxy-drift 60s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Slowly slide and zoom the galaxy, then go back (alternate), so it seems to float */
+@keyframes galaxy-drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-3%, -2%) scale(1.06); }
+}
+
+/* The twinkling and shooting stars (drawn by script.js) */
+#star-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* in front of the galaxy, behind the page content */
+    pointer-events: none; /* clicks go through to the page */
+}
+
+/* Accessibility: stop the galaxy drift for people who turn on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
 }
 
 

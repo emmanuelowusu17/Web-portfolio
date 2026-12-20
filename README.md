@@ -11,7 +11,7 @@ My personal portfolio website, built as part of a Web Development Fundamentals c
 - **Bootstrap 5.3** – responsive grid, cards, buttons, and navbar
 - **Bootstrap Icons** – email, GitHub, LinkedIn, and problem-solving (lightbulb) icons
 - **[Devicon](https://devicon.dev/)** – HTML, CSS, Bootstrap, Git, JavaScript, and Python logos in the skills section (MIT License)
-- **JavaScript** – typing effect on the Home page and the auto-updating footer year (`script.js`)
+- **JavaScript** – animated starry sky, typing effect on the Home page, and the auto-updating footer year (`script.js`)
 - **jQuery** – loads the shared navigation bar into each page
 - **Git & GitHub** – version control
 
@@ -205,7 +205,7 @@ Web-portfolio/
 ├── contact.html     # Contact page
 ├── nav.html         # Shared navigation bar, loaded into every page
 ├── style.css        # Custom styles
-├── script.js        # Typing effect and footer year, loaded on every page
+├── script.js        # Starry sky, typing effect, and footer year, loaded on every page
 ├── images/          # Profile photo, skill logos, project images, background
 ├── cybersecurity/   # Cybersecurity Awareness Hub (its own mini-site)
 │   ├── index.html       # Home: why it matters, topics, 3 things to do today
@@ -232,6 +232,8 @@ Web-portfolio/
 - **Shared navigation:** Every page has an empty `<div id="nav-placeholder">`. A short jQuery script loads `nav.html` into it, so the navbar only needs to be edited in one place.
 - **Typing effect:** On the Home page, `script.js` types each role in the subtitle one letter at a time, erases it, and types the next one. Screen readers get the full list of roles instead of the moving text, and visitors who turn on "reduce motion" see a still subtitle.
 - **Auto-updating year:** `script.js` puts the current year in each footer (`new Date().getFullYear()`), so it never needs to be changed by hand.
+- **Animated night sky:** `script.js` adds a `<canvas>` behind every page and draws hundreds of tiny stars that drift and twinkle, plus a shooting star every 3 to 7 seconds. The galaxy image slowly drifts and zooms with a CSS animation (`@keyframes galaxy-drift` in `style.css`).
+- **Reduced motion:** For visitors who turn on "reduce motion" in their device settings, the galaxy stops moving, the stars stand still, shooting stars and the typing effect are turned off, and the cursor stops blinking.
 - **Responsive layout:** Bootstrap's grid changes the layout by screen size. For example, the skill cards show 2 per row on phones, 3 on tablets, and all 7 in one row on large screens.
 - **Accessibility:** Images have descriptive alt text, the navigation has ARIA labels, and the pages were checked with the [WAVE](https://wave.webaim.org/) accessibility tool.
 
@@ -255,7 +257,7 @@ This portfolio will grow as I learn more:
 - [x] Deploy with GitHub Pages
 - [x] Build the Cybersecurity Awareness Hub
 - [x] Build the Beginner Developer Toolkit
-- [x] **JavaScript:** typing effect on the Home page and an auto-updating footer year
+- [x] **JavaScript:** animated starry sky, typing effect on the Home page, and an auto-updating footer year
 - [ ] **JavaScript:** dark/light mode toggle, active page highlighting, contact form, and a phishing quiz and saved checklist for the Cybersecurity Awareness Hub
 - [ ] **Python:** add Python and AI projects
 
