@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Python logo">
+  <!-- Blue half (top-left) -->
+  <path fill="#3776ab" d="M49 6C29 6 30 15 30 15V26H51V30H22C22 30 8 28 8 50C8 72 20 71 20 71H28V60C28 60 27 47 41 47H60C60 47 72 47 72 35V17C72 17 74 6 49 6Z"/>
+  <circle cx="39" cy="16" r="3.5" fill="#fff"/>
+  <!-- Yellow half: the same shape turned upside down -->
+  <g transform="rotate(180 50 50)">
+    <path fill="#ffd43b" d="M49 6C29 6 30 15 30 15V26H51V30H22C22 30 8 28 8 50C8 72 20 71 20 71H28V60C28 60 27 47 41 47H60C60 47 72 47 72 35V17C72 17 74 6 49 6Z"/>
+    <circle cx="39" cy="16" r="3.5" fill="#fff"/>
+  </g>
+</svg>

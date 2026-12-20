@@ -146,7 +146,7 @@ body {
  }
 
  .skills-row {
-    max-width: 750px;
+    max-width: 1000px; /* wide enough for all 7 skill cards in one row */
     margin-left: auto;
     margin-right: auto;
  }
