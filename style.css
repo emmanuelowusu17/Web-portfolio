@@ -4,26 +4,37 @@ body {
 }
 
 /* The galaxy image sits on its own layer behind the page, so it can drift.
-   It is a little bigger than the screen (inset: -8%), so its edges never show while it moves. */
+   It is bigger than the screen (inset: -15%), so its edges never show while it moves. */
 body::before {
     content: "";
     position: fixed;
-    inset: -8%;
+    inset: -15%;
     z-index: -2; /* behind the stars and the page content */
+    /* A light dark tint (0.35) keeps the galaxy bright while the text stays readable */
     background-image:
-        linear-gradient(rgba(5, 20, 45, 0.65), rgba(5, 20, 45, 0.65)),
+        linear-gradient(rgba(5, 20, 45, 0.35), rgba(5, 20, 45, 0.35)),
         url("images/universe-background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    animation: galaxy-drift 60s ease-in-out infinite alternate;
+    animation: galaxy-drift 40s ease-in-out infinite alternate;
     pointer-events: none;
 }
 
-/* Slowly slide and zoom the galaxy, then go back (alternate), so it seems to float */
+/* Slide and zoom the galaxy in a slow loop (alternate plays it forward, then backward),
+   so it seems to float through space */
 @keyframes galaxy-drift {
-    from { transform: translate(0, 0) scale(1); }
-    to   { transform: translate(-3%, -2%) scale(1.06); }
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-5%, -3%) scale(1.1); }
+    100% { transform: translate(4%, 2%) scale(1.05); }
+}
+
+/* With a brighter background, a soft shadow keeps the big headings and text crisp */
+.hero h1,
+.hero p,
+.hero-subtitle,
+.section-title {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 /* The twinkling and shooting stars (drawn by script.js) */
@@ -212,11 +223,6 @@ body::before {
     height: 100%;
     object-fit: cover;
     display: block;
- }
-
- /* Keep the left part of the image in view when it is cropped (Toolkit image on the Projects page) */
- .image-focus-left {
-    object-position: 35% center;
  }
 
  /* Projects page: image on the left, text on the right on wider screens */
@@ -415,3 +421,349 @@ body::before {
  }
 
  
+ /* ===== FADE IN ON SCROLL (script.js adds .reveal, then .revealed when visible) ===== */
+ .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+ }
+
+ .reveal.revealed {
+    opacity: 1;
+    transform: none;
+ }
+
+ /* ===== SCROLL PROGRESS BAR ===== */
+ .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #00bfff;
+    box-shadow: 0 0 8px rgba(0, 191, 255, 0.8);
+    transform: scaleX(0);          /* script.js changes this from 0 (empty) to 1 (full) */
+    transform-origin: left;        /* grow from the left edge */
+    z-index: 1100;                 /* above the navbar */
+    pointer-events: none;
+ }
+
+ /* ===== BACK-TO-TOP BUTTON ===== */
+ .back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid #00bfff;
+    background-color: rgba(5, 20, 45, 0.9);
+    color: #00bfff;
+    font-size: 1.3rem;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+    z-index: 1050;
+    /* Hidden until the visitor scrolls down (script.js adds .show) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+ }
+
+ .back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+ }
+
+ .back-to-top:hover,
+ .back-to-top:focus-visible {
+    background-color: #00bfff;
+    color: #05142d;
+ }
+
+ /* ===== THEME TOGGLE BUTTON (in the menu) ===== */
+ .theme-toggle {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    color: #ffd43b;
+    margin-left: 8px;
+    align-self: center;
+ }
+
+ .theme-toggle:hover,
+ .theme-toggle:focus-visible {
+    border-color: #00bfff;
+ }
+
+ /* ===== COPY EMAIL BUTTON ===== */
+ .email-link {
+    color: white;
+ }
+
+ .email-link:hover,
+ .email-link:focus {
+    color: #00bfff;
+ }
+
+ .copy-email-btn {
+    margin: 12px auto 0;
+ }
+
+ /* ===== CONTACT FORM ===== */
+ .contact-form-card {
+    background-color: rgba(5, 20, 45, 0.85);
+    border: 1px solid #00bfff;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+    border-radius: 10px;
+    color: white;
+    padding: 24px;
+    max-width: 650px;
+    margin: 0 auto;
+ }
+
+ .contact-form-card .form-control {
+    background-color: rgba(2, 10, 24, 0.9);
+    border: 1px solid rgba(0, 191, 255, 0.4);
+    color: white;
+ }
+
+ .contact-form-card .form-control:focus {
+    border-color: #00bfff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 191, 255, 0.25);
+ }
+
+ /* Error messages under the fields: a lighter red that is easy to read on the dark card */
+ .contact-form-card .invalid-feedback {
+    color: #ff8a8a;
+ }
+
+ .contact-form-card .form-control.is-invalid {
+    border-color: #ff8a8a;
+ }
+
+ .form-status {
+    margin: 12px 0 0;
+    min-height: 1.5em;
+ }
+
+ .form-status.success {
+    color: #5ee6a8;
+ }
+
+ .form-status.error {
+    color: #ff8a8a;
+ }
+
+ /* ===== PROJECT FILTER BUTTONS ===== */
+ .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+ }
+
+ .filter-btn {
+    background-color: rgba(5, 20, 45, 0.85);
+    border: 1px solid #00bfff;
+    color: #00bfff;
+    border-radius: 999px;
+    padding: 6px 16px;
+ }
+
+ .filter-btn:hover,
+ .filter-btn:focus-visible,
+ .filter-btn.active {
+    background-color: #00bfff;
+    color: #05142d;
+ }
+
+ .no-projects {
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+ }
+
+ /* ===== LIGHT MODE (script.js adds .light-mode to <html>) =====
+    The galaxy and stars are hidden, cards turn white, and the blue is a little darker
+    (#0077b6) so it is easy to read on a white background. */
+ .light-mode body {
+    background-color: #eef4fb;
+ }
+
+ .light-mode body::before {
+    background-image: linear-gradient(180deg, #f5f9fe 0%, #dbe8f6 100%);
+    animation: none;
+ }
+
+ .light-mode #star-canvas {
+    display: none;
+ }
+
+ .light-mode .hero,
+ .light-mode .section-title {
+    color: #0b1f3a;
+ }
+
+ .light-mode .hero-subtitle {
+    color: rgba(11, 31, 58, 0.8);
+ }
+
+ .light-mode .hero h1,
+ .light-mode .hero p,
+ .light-mode .hero-subtitle,
+ .light-mode .section-title {
+    text-shadow: none;
+ }
+
+ .light-mode .blue-text,
+ .light-mode .typing-cursor,
+ .light-mode .contact-icon,
+ .light-mode .project-status {
+    color: #0077b6;
+ }
+
+ .light-mode .project-status {
+    border-color: #0077b6;
+ }
+
+ .light-mode .skill-card,
+ .light-mode .project-card,
+ .light-mode .about-card,
+ .light-mode .contact-card,
+ .light-mode .contact-form-card {
+    background-color: white;
+    color: #0b1f3a;
+    border-color: #0077b6;
+    box-shadow: 0 4px 14px rgba(11, 31, 58, 0.12);
+ }
+
+ .light-mode .project-card:hover,
+ .light-mode .contact-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 119, 182, 0.25);
+ }
+
+ .light-mode .project-media {
+    background-color: #dbe8f6;
+ }
+
+ .light-mode .project-card .card-text,
+ .light-mode .contact-card p,
+ .light-mode .contact-intro,
+ .light-mode .contact-cta p,
+ .light-mode .no-projects {
+    color: #33465f;
+ }
+
+ .light-mode .contact-card:hover,
+ .light-mode .contact-card:focus,
+ .light-mode .email-link {
+    color: #0b1f3a;
+ }
+
+ .light-mode .email-link:hover,
+ .light-mode .email-link:focus {
+    color: #0077b6;
+ }
+
+ .light-mode .skill-icon {
+    color: #e0a800;
+ }
+
+ .light-mode .project-btn,
+ .light-mode .filter-btn {
+    color: #0077b6;
+    border-color: #0077b6;
+    background-color: white;
+ }
+
+ .light-mode .project-btn:hover,
+ .light-mode .project-btn:focus,
+ .light-mode .filter-btn:hover,
+ .light-mode .filter-btn:focus-visible,
+ .light-mode .filter-btn.active {
+    background-color: #0077b6;
+    color: white;
+ }
+
+ .light-mode .project-btn-solid {
+    background-color: #0077b6;
+    border-color: #0077b6;
+    color: white;
+ }
+
+ .light-mode .project-btn-solid:hover,
+ .light-mode .project-btn-solid:focus {
+    background-color: transparent;
+    color: #0077b6;
+ }
+
+ .light-mode .social-links a {
+    color: #0b1f3a;
+ }
+
+ .light-mode .social-links a:hover,
+ .light-mode .social-links a:focus {
+    color: #0077b6;
+ }
+
+ .light-mode .site-footer {
+    background-color: white;
+    color: #0b1f3a;
+    border-top-color: #0077b6;
+ }
+
+ .light-mode .contact-form-card .form-control {
+    background-color: white;
+    border-color: #8fb3d1;
+    color: #0b1f3a;
+ }
+
+ .light-mode .contact-form-card .invalid-feedback {
+    color: #c62828;
+ }
+
+ .light-mode .contact-form-card .form-control.is-invalid {
+    border-color: #c62828;
+ }
+
+ .light-mode .form-status.success {
+    color: #1b7a4b;
+ }
+
+ .light-mode .form-status.error {
+    color: #c62828;
+ }
+
+ .light-mode .back-to-top {
+    background-color: white;
+    color: #0077b6;
+    border-color: #0077b6;
+ }
+
+ .light-mode .back-to-top:hover,
+ .light-mode .back-to-top:focus-visible {
+    background-color: #0077b6;
+    color: white;
+ }
+
+ .light-mode .scroll-progress {
+    background-color: #0077b6;
+    box-shadow: none;
+ }
+
+ /* ===== REDUCE MOTION: no slide-ins or sliding buttons ===== */
+ @media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .back-to-top {
+        transition: none;
+        transform: none;
+    }
+ }

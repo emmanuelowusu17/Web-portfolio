@@ -12,7 +12,7 @@ My personal portfolio website, built as part of a Web Development Fundamentals c
 - **Bootstrap Icons** – email, GitHub, LinkedIn, and problem-solving (lightbulb) icons
 - **[Devicon](https://devicon.dev/)** – HTML, CSS, Bootstrap, Git, JavaScript, and Python logos in the skills section (MIT License)
 - **Project card images:** padlocks and code by [TShirtEmpire on Pixabay](https://pixabay.com/illustrations/ai-generated-padlock-cybersecurity-9619159/) (Pixabay Content License), and laptop with code photo by [yeiferr on Pixabay](https://pixabay.com/photos/computer-laptop-tech-blue-computer-4795762/) (Pixabay Content License)
-- **JavaScript** – animated starry sky, typing effect on the Home page, and the auto-updating footer year (`script.js`)
+- **JavaScript** – all interactive features, in one file (`script.js`): starry sky, typing effect, dark/light mode, fade-in on scroll, contact form, project filter, and more (see "How It Works")
 - **jQuery** – loads the shared navigation bar into each page
 - **Git & GitHub** – version control
 
@@ -201,12 +201,12 @@ After using the toolkit, a visitor should be able to:
 ```
 Web-portfolio/
 ├── index.html       # Home page
-├── projects.html    # Projects page
+├── projects.html    # Projects page, with filter buttons
 ├── about.html       # About page
-├── contact.html     # Contact page
-├── nav.html         # Shared navigation bar, loaded into every page
+├── contact.html     # Contact page, with a contact form and "Copy email" button
+├── nav.html         # Shared navigation bar (with the dark/light mode button), loaded into every page
 ├── style.css        # Custom styles
-├── script.js        # Loads the menu, highlights the current page, starry sky, typing effect, footer year
+├── script.js        # All the JavaScript features, loaded on every page
 ├── images/          # Profile photo, skill logos, project images, background
 ├── cybersecurity/   # Cybersecurity Awareness Hub (its own mini-site)
 │   ├── index.html       # Home: why it matters, topics, 3 things to do today
@@ -235,7 +235,14 @@ Web-portfolio/
 - **Typing effect:** On the Home page, `script.js` types each role in the subtitle one letter at a time, erases it, and types the next one. Screen readers get the full list of roles instead of the moving text, and visitors who turn on "reduce motion" see a still subtitle.
 - **Auto-updating year:** `script.js` puts the current year in each footer (`new Date().getFullYear()`), so it never needs to be changed by hand.
 - **Animated night sky:** `script.js` adds a `<canvas>` behind every page and draws hundreds of tiny stars that drift and twinkle, plus a shooting star every 3 to 7 seconds. The galaxy image slowly drifts and zooms with a CSS animation (`@keyframes galaxy-drift` in `style.css`).
-- **Reduced motion:** For visitors who turn on "reduce motion" in their device settings, the galaxy stops moving, the stars stand still, shooting stars and the typing effect are turned off, and the cursor stops blinking.
+- **Fade in on scroll:** Section titles and cards fade and slide up as they scroll into view. An `IntersectionObserver` notices when each one appears on screen, and the skill cards appear one after another.
+- **Dark/light mode:** The sun/moon button in the menu switches between the dark space theme and a light theme. The choice is saved in `localStorage`, and a short script in each page's `<head>` applies it before the page appears, so it never flashes the wrong colors.
+- **Contact form:** The Contact page has a form that checks the name, email (with a regular expression), and message before sending, shows a friendly message under any field that needs fixing, and moves the keyboard focus to the first problem. Until a free [Formspree](https://formspree.io) form is connected (`FORMSPREE_URL` in `script.js`), it opens the visitor's email app with the message filled in.
+- **Copy email button:** Copies my email address to the clipboard with `navigator.clipboard` and shows "Copied!" for 2 seconds.
+- **Project filter:** Buttons on the Projects page (All, Cybersecurity, Web Development, Python) show only the projects whose `data-category` matches, and show a "coming soon" message when a category is empty.
+- **Scroll progress bar and back-to-top button:** A thin blue bar at the top fills up as you scroll, and a round arrow button appears after scrolling down to take you back to the top.
+- **Phone menu closes by itself:** On small screens the drop-down menu closes after you tap a link, tap outside it, or press Escape.
+- **Reduced motion:** For visitors who turn on "reduce motion" in their device settings, the galaxy stops moving, the stars stand still, shooting stars, the typing effect, and the fade-ins are turned off, the cursor stops blinking, and the back-to-top button jumps instead of scrolling smoothly.
 - **Responsive layout:** Bootstrap's grid changes the layout by screen size. For example, the skill cards show 2 per row on phones, 3 on tablets, and all 7 in one row on large screens.
 - **Accessibility:** Images have descriptive alt text, the navigation has ARIA labels, and the pages were checked with the [WAVE](https://wave.webaim.org/) accessibility tool.
 
@@ -261,7 +268,9 @@ This portfolio will grow as I learn more:
 - [x] Build the Beginner Developer Toolkit
 - [x] **JavaScript:** animated starry sky, typing effect on the Home page, and an auto-updating footer year
 - [x] **JavaScript:** active page highlighting in the menu
-- [ ] **JavaScript:** dark/light mode toggle, contact form, and a phishing quiz and saved checklist for the Cybersecurity Awareness Hub
+- [x] **JavaScript:** dark/light mode, contact form with validation, fade in on scroll, project filter, copy email button, scroll progress bar, back-to-top button, and auto-closing phone menu
+- [x] **JavaScript:** phishing quiz for the Cybersecurity Awareness Hub (in the [final project](https://emmanuelowusu17.github.io/Cybersecurity-awareness-final-project/))
+- [ ] Connect the contact form to Formspree so messages arrive in my inbox
 - [ ] **Python:** add Python and AI projects
 
 ## Author
