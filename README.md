@@ -31,6 +31,8 @@ My personal portfolio website, built as part of a Web Development Fundamentals c
 
 **Live site:** https://emmanuelowusu17.github.io/Cybersecurity-awareness-final-project/ (final version with the JavaScript quiz and phishing activity)
 
+**Code:** https://github.com/emmanuelowusu17/Cybersecurity-awareness-final-project (the final version has its own repository)
+
 **Original version (HTML, CSS, and Bootstrap only):** https://emmanuelowusu17.github.io/Web-portfolio/cybersecurity/
 
 A cybersecurity awareness website that teaches students and everyday internet users how to protect their personal information and online accounts. It covers three habits: spotting phishing, creating strong passwords, and turning on multifactor authentication (MFA).
