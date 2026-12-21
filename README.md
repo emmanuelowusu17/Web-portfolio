@@ -11,7 +11,7 @@ My personal portfolio website, built as part of a Web Development Fundamentals c
 - **Bootstrap 5.3** – responsive grid, cards, buttons, and navbar
 - **Bootstrap Icons** – email, GitHub, LinkedIn, and problem-solving (lightbulb) icons
 - **[Devicon](https://devicon.dev/)** – HTML, CSS, Bootstrap, Git, JavaScript, and Python logos in the skills section (MIT License)
-- **Project card images:** padlocks and code by [TShirtEmpire on Pixabay](https://pixabay.com/illustrations/ai-generated-padlock-cybersecurity-9619159/) (Pixabay Content License), and web design illustration by [kreatikar on Pixabay](https://pixabay.com/illustrations/web-design-user-interface-website-3411373/) (Pixabay Content License)
+- **Project card images:** padlocks and code by [TShirtEmpire on Pixabay](https://pixabay.com/illustrations/ai-generated-padlock-cybersecurity-9619159/) (Pixabay Content License), and laptop with code photo by [yeiferr on Pixabay](https://pixabay.com/photos/computer-laptop-tech-blue-computer-4795762/) (Pixabay Content License)
 - **JavaScript** – animated starry sky, typing effect on the Home page, and the auto-updating footer year (`script.js`)
 - **jQuery** – loads the shared navigation bar into each page
 - **Git & GitHub** – version control
